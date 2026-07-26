@@ -50,225 +50,225 @@ I hope you enjoy your Neovim journey,
 -- SECTION 1: OPTIONS
 -- Core Neovim settings, leaders, options
 -- ============================================================
-  -- Enable faster startup by caching compiled Lua modules
-  vim.loader.enable()
+-- Enable faster startup by caching compiled Lua modules
+vim.loader.enable()
 
-  -- Set <space> as the leader key
-  -- See `:help mapleader`
-  --  NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
-  vim.g.mapleader = ' '
-  vim.g.maplocalleader = ' '
+-- Set <space> as the leader key
+-- See `:help mapleader`
+--  NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
+vim.g.mapleader = ' '
+vim.g.maplocalleader = ' '
 
-  -- Set to true if you have a Nerd Font installed and selected in the terminal
-  vim.g.have_nerd_font = true
+-- Set to true if you have a Nerd Font installed and selected in the terminal
+vim.g.have_nerd_font = true
 
-  -- Program language
-  vim.cmd.language 'en_US'
+-- Program language
+vim.cmd.language 'en_US'
 
-  -- Enable spellcheck
-  vim.o.spell = true
-  vim.opt.spelllang = { 'en,nb' }
+-- Enable spellcheck
+vim.o.spell = true
+vim.opt.spelllang = { 'en,nb' }
 
-  -- Tab spacing
-  vim.o.tabstop = 4
-  vim.opt.shiftwidth = 4
+-- Tab spacing
+vim.o.tabstop = 4
+vim.opt.shiftwidth = 4
 
-  -- True color support
-  vim.opt.termguicolors = true
+-- True color support
+vim.opt.termguicolors = true
 
-  -- Make line numbers default
-  vim.o.number = true
-  -- You can also add relative line numbers, to help with jumping.
-  --  Experiment for yourself to see if you like it!
-  vim.o.relativenumber = true
+-- Make line numbers default
+vim.o.number = true
+-- You can also add relative line numbers, to help with jumping.
+--  Experiment for yourself to see if you like it!
+vim.o.relativenumber = true
 
-  -- Enable mouse mode, can be useful for resizing splits for example!
-  vim.o.mouse = 'a'
+-- Enable mouse mode, can be useful for resizing splits for example!
+vim.o.mouse = 'a'
 
-  -- Don't show the mode, since it's already in the status line
-  vim.o.showmode = false
+-- Don't show the mode, since it's already in the status line
+vim.o.showmode = false
 
-  -- Sync clipboard between OS and Neovim.
-  --  Schedule the setting after `UiEnter` because it can increase startup-time.
-  --  Remove this option if you want your OS clipboard to remain independent.
-  --  See `:help 'clipboard'`
-  vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
+-- Sync clipboard between OS and Neovim.
+--  Schedule the setting after `UiEnter` because it can increase startup-time.
+--  Remove this option if you want your OS clipboard to remain independent.
+--  See `:help 'clipboard'`
+vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
 
-  -- Enable break indent
-  vim.o.breakindent = true
+-- Enable break indent
+vim.o.breakindent = true
 
-  -- Enable line break
-  vim.o.linebreak = true
+-- Enable line break
+vim.o.linebreak = true
 
-  -- Enable undo/redo changes even after closing and reopening a file
-  vim.o.undofile = true
+-- Enable undo/redo changes even after closing and reopening a file
+vim.o.undofile = true
 
-  -- Case-insensitive searching UNLESS \C or one or more capital letters in the search term
-  vim.o.ignorecase = true
-  vim.o.smartcase = true
+-- Case-insensitive searching UNLESS \C or one or more capital letters in the search term
+vim.o.ignorecase = true
+vim.o.smartcase = true
 
-  -- Keep signcolumn on by default
-  vim.o.signcolumn = 'yes'
+-- Keep signcolumn on by default
+vim.o.signcolumn = 'yes'
 
-  -- Decrease update time
-  vim.o.updatetime = 250
+-- Decrease update time
+vim.o.updatetime = 250
 
-  -- Decrease mapped sequence wait time
-  vim.o.timeoutlen = 500
+-- Decrease mapped sequence wait time
+vim.o.timeoutlen = 500
 
-  -- Configure how new splits should be opened
-  vim.o.splitright = true
-  vim.o.splitbelow = true
+-- Configure how new splits should be opened
+vim.o.splitright = true
+vim.o.splitbelow = true
 
-  -- Sets how neovim will display certain whitespace characters in the editor.
-  --  See `:help 'list'`
-  --  and `:help 'listchars'`
-  --
-  --  Notice listchars is set using `vim.opt` instead of `vim.o`.
-  --  It is very similar to `vim.o` but offers an interface for conveniently interacting with tables.
-  --   See `:help lua-options`
-  --   and `:help lua-guide-options`
-  vim.o.list = true
-  vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
+-- Sets how neovim will display certain whitespace characters in the editor.
+--  See `:help 'list'`
+--  and `:help 'listchars'`
+--
+--  Notice listchars is set using `vim.opt` instead of `vim.o`.
+--  It is very similar to `vim.o` but offers an interface for conveniently interacting with tables.
+--   See `:help lua-options`
+--   and `:help lua-guide-options`
+vim.o.list = true
+vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
-  -- Preview substitutions live, as you type!
-  vim.o.inccommand = 'split'
+-- Preview substitutions live, as you type!
+vim.o.inccommand = 'split'
 
-  -- Show which line your cursor is on
-  vim.o.cursorline = true
+-- Show which line your cursor is on
+vim.o.cursorline = true
 
-  -- Minimal number of screen lines to keep above and below the cursor.
-  vim.o.scrolloff = 10
+-- Minimal number of screen lines to keep above and below the cursor.
+vim.o.scrolloff = 10
 
-  -- if performing an operation that would fail due to unsaved changes in the buffer (like `:q`),
-  -- instead raise a dialog asking if you wish to save the current file(s)
-  -- See `:help 'confirm'`
-  vim.o.confirm = true
+-- if performing an operation that would fail due to unsaved changes in the buffer (like `:q`),
+-- instead raise a dialog asking if you wish to save the current file(s)
+-- See `:help 'confirm'`
+vim.o.confirm = true
 
 -- ============================================================
 -- SECTION 2: KEYMAPS & AUTOCMDS
 -- basic keymaps, basic autocmds
 -- ============================================================
-  -- [[ Basic Keymaps ]]
-  --  See `:help vim.keymap.set()`
+-- [[ Basic Keymaps ]]
+--  See `:help vim.keymap.set()`
 
-  -- Clear highlights on search when pressing <Esc> in normal mode
-  --  See `:help hlsearch`
-  vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
+-- Clear highlights on search when pressing <Esc> in normal mode
+--  See `:help hlsearch`
+vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
-  -- Diagnostic Config & Keymaps
-  --  See `:help vim.diagnostic.Opts`
-  vim.diagnostic.config {
-    update_in_insert = false,
-    severity_sort = true,
-    float = { border = 'rounded', source = 'if_many' },
-    underline = { severity = { min = vim.diagnostic.severity.WARN } },
+-- Diagnostic Config & Keymaps
+--  See `:help vim.diagnostic.Opts`
+vim.diagnostic.config {
+  update_in_insert = false,
+  severity_sort = true,
+  float = { border = 'rounded', source = 'if_many' },
+  underline = { severity = { min = vim.diagnostic.severity.WARN } },
 
-    -- Can switch between these as you prefer
-    virtual_text = true, -- Text shows up at the end of the line
-    virtual_lines = false, -- Text shows up underneath the line, with virtual lines
+  -- Can switch between these as you prefer
+  virtual_text = true, -- Text shows up at the end of the line
+  virtual_lines = false, -- Text shows up underneath the line, with virtual lines
 
-    -- Auto open the float, so you can easily read the errors when jumping with `[d` and `]d`
-    jump = {
-      on_jump = function(_, bufnr)
-        vim.diagnostic.open_float {
-          bufnr = bufnr,
-          scope = 'cursor',
-          focus = false,
-        }
-      end,
-    },
-  }
+  -- Auto open the float, so you can easily read the errors when jumping with `[d` and `]d`
+  jump = {
+    on_jump = function(_, bufnr)
+      vim.diagnostic.open_float {
+        bufnr = bufnr,
+        scope = 'cursor',
+        focus = false,
+      }
+    end,
+  },
+}
 
-  vim.keymap.set('n', '<leader>l', vim.diagnostic.setloclist, { desc = 'Open diagnostic Quickfix [L]ist' })
+vim.keymap.set('n', '<leader>l', vim.diagnostic.setloclist, { desc = 'Open diagnostic Quickfix [L]ist' })
 
-  -- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier
-  -- for people to discover. Otherwise, you normally need to press <C-\><C-n>, which
-  -- is not what someone will guess without a bit more experience.
-  --
-  -- NOTE: This won't work in all terminal emulators/tmux/etc. Try your own mapping
-  -- or just use <C-\><C-n> to exit terminal mode
-  vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
+-- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier
+-- for people to discover. Otherwise, you normally need to press <C-\><C-n>, which
+-- is not what someone will guess without a bit more experience.
+--
+-- NOTE: This won't work in all terminal emulators/tmux/etc. Try your own mapping
+-- or just use <C-\><C-n> to exit terminal mode
+vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 
-  -- Toggle word wrap
-  vim.keymap.set('n', '<leader>uw', function()
-    if vim.wo.wrap then
-      vim.wo.wrap = false
-      vim.wo.linebreak = false
-      vim.notify 'Word wrap disabled'
-    else
-      vim.wo.wrap = true
-      vim.wo.linebreak = true
-      vim.notify 'Word wrap enabled'
-    end
-  end, { desc = 'Toggle word wrap' })
-  -- Do not skip to next line when word wrap enabled
-  local mux_with_g_enabled = true
-  local function mux_with_g(key)
-    local gkey = 'g' .. key
-    return function()
-      if mux_with_g_enabled and vim.v.count == 0 then return gkey end
-      return key
-    end
+-- Toggle word wrap
+vim.keymap.set('n', '<leader>uw', function()
+  if vim.wo.wrap then
+    vim.wo.wrap = false
+    vim.wo.linebreak = false
+    vim.notify 'Word wrap disabled'
+  else
+    vim.wo.wrap = true
+    vim.wo.linebreak = true
+    vim.notify 'Word wrap enabled'
   end
-  local function setup_mux_with_g()
-    vim.keymap.set('n', 'j', mux_with_g 'j', { expr = true, replace_keycodes = false })
-    vim.keymap.set('n', 'k', mux_with_g 'k', { expr = true, replace_keycodes = false })
-    vim.keymap.set('v', 'j', mux_with_g 'j', { expr = true, replace_keycodes = false })
-    vim.keymap.set('v', 'k', mux_with_g 'k', { expr = true, replace_keycodes = false })
+end, { desc = 'Toggle word wrap' })
+-- Do not skip to next line when word wrap enabled
+local mux_with_g_enabled = true
+local function mux_with_g(key)
+  local gkey = 'g' .. key
+  return function()
+    if mux_with_g_enabled and vim.v.count == 0 then return gkey end
+    return key
   end
-  setup_mux_with_g()
-  vim.keymap.set('n', '<leader>ul', function()
-    mux_with_g_enabled = not mux_with_g_enabled
-    vim.notify('word-wrap line jump: ' .. (mux_with_g_enabled and 'enabled' or 'disabled'), vim.log.levels.INFO)
-  end, { desc = 'Toggle line jumping (when word wrap enabled)' })
+end
+local function setup_mux_with_g()
+  vim.keymap.set('n', 'j', mux_with_g 'j', { expr = true, replace_keycodes = false })
+  vim.keymap.set('n', 'k', mux_with_g 'k', { expr = true, replace_keycodes = false })
+  vim.keymap.set('v', 'j', mux_with_g 'j', { expr = true, replace_keycodes = false })
+  vim.keymap.set('v', 'k', mux_with_g 'k', { expr = true, replace_keycodes = false })
+end
+setup_mux_with_g()
+vim.keymap.set('n', '<leader>ul', function()
+  mux_with_g_enabled = not mux_with_g_enabled
+  vim.notify('word-wrap line jump: ' .. (mux_with_g_enabled and 'enabled' or 'disabled'), vim.log.levels.INFO)
+end, { desc = 'Toggle line jumping (when word wrap enabled)' })
 
-  -- Save/quit
-  vim.keymap.set('n', '<leader>q', ':q<CR>', { desc = 'quit' })
-  vim.keymap.set('n', '<leader>x', ':x<CR>', { desc = 'Save & quit' })
+-- Save/quit
+vim.keymap.set('n', '<leader>q', ':q<CR>', { desc = 'quit' })
+vim.keymap.set('n', '<leader>x', ':x<CR>', { desc = 'Save & quit' })
 
-  -- Buffer controls
-  vim.keymap.set('n', '<leader>bq', ':bd<CR>', { desc = 'Close buffer' })
-  vim.keymap.set('n', '<leader>bp', ':bp<CR>', { desc = 'Previous buffer' })
-  vim.keymap.set('n', '<leader>bn', ':bn<CR>', { desc = 'Next buffer' })
+-- Buffer controls
+vim.keymap.set('n', '<leader>bq', ':bd<CR>', { desc = 'Close buffer' })
+vim.keymap.set('n', '<leader>bp', ':bp<CR>', { desc = 'Previous buffer' })
+vim.keymap.set('n', '<leader>bn', ':bn<CR>', { desc = 'Next buffer' })
 
-  -- Move further with arrow keys in normal mode
-  vim.keymap.set('n', '<left>', '10h')
-  vim.keymap.set('n', '<right>', '10l')
-  vim.keymap.set('n', '<up>', '10k')
-  vim.keymap.set('n', '<down>', '10j')
+-- Move further with arrow keys in normal mode
+vim.keymap.set('n', '<left>', '10h')
+vim.keymap.set('n', '<right>', '10l')
+vim.keymap.set('n', '<up>', '10k')
+vim.keymap.set('n', '<down>', '10j')
 
-  -- Move current line up/down in normal mode
-  vim.keymap.set('n', '<C-j>', ':m .+1<CR>==', { desc = 'Move line down' })
-  vim.keymap.set('n', '<C-k>', ':m .-2<CR>==', { desc = 'Move line up' })
+-- Move current line up/down in normal mode
+vim.keymap.set('n', '<C-j>', ':m .+1<CR>==', { desc = 'Move line down' })
+vim.keymap.set('n', '<C-k>', ':m .-2<CR>==', { desc = 'Move line up' })
 
-  -- Move selected lines up/down in visual mode
-  vim.keymap.set('v', '<C-j>', ":m '>+1<CR>gv=gv", { desc = 'Move selection down' })
-  vim.keymap.set('v', '<C-k>', ":m '<-2<CR>gv=gv", { desc = 'Move selection up' })
+-- Move selected lines up/down in visual mode
+vim.keymap.set('v', '<C-j>', ":m '>+1<CR>gv=gv", { desc = 'Move selection down' })
+vim.keymap.set('v', '<C-k>', ":m '<-2<CR>gv=gv", { desc = 'Move selection up' })
 
-  -- Keybinds to make split navigation easier.
-  --  Use CTRL+<hjkl> to switch between windows
-  --
-  --  See `:help wincmd` for a list of all window commands
-  vim.keymap.set('n', '<C-w>g', '<:vs<CR>', { desc = 'Split window vertically' })
-  vim.keymap.set('n', '<C-w>v', '<:sp<CR>', { desc = 'Split window' })
+-- Keybinds to make split navigation easier.
+--  Use CTRL+<hjkl> to switch between windows
+--
+--  See `:help wincmd` for a list of all window commands
+vim.keymap.set('n', '<C-w>g', '<:vs<CR>', { desc = 'Split window vertically' })
+vim.keymap.set('n', '<C-w>v', '<:sp<CR>', { desc = 'Split window' })
 
-  vim.keymap.set('n', '<M-h>', '<C-w><M-h>', { desc = 'Move focus to the left window' })
-  vim.keymap.set('n', '<M-l>', '<C-w><M-l>', { desc = 'Move focus to the right window' })
-  vim.keymap.set('n', '<M-j>', '<C-w><M-j>', { desc = 'Move focus to the lower window' })
-  vim.keymap.set('n', '<M-k>', '<C-w><M-k>', { desc = 'Move focus to the upper window' })
+vim.keymap.set('n', '<M-h>', '<C-w><M-h>', { desc = 'Move focus to the left window' })
+vim.keymap.set('n', '<M-l>', '<C-w><M-l>', { desc = 'Move focus to the right window' })
+vim.keymap.set('n', '<M-j>', '<C-w><M-j>', { desc = 'Move focus to the lower window' })
+vim.keymap.set('n', '<M-k>', '<C-w><M-k>', { desc = 'Move focus to the upper window' })
 
-  -- NOTE: Some terminals have colliding keymaps or are not able to send distinct keycodes
-  vim.keymap.set('n', '<M-S-h>', '<C-w>H', { desc = 'Move window to the left' })
-  vim.keymap.set('n', '<M-S-l>', '<C-w>L', { desc = 'Move window to the right' })
-  vim.keymap.set('n', '<M-S-j>', '<C-w>J', { desc = 'Move window to the lower' })
-  vim.keymap.set('n', '<M-S-k>', '<C-w>K', { desc = 'Move window to the upper' })
+-- NOTE: Some terminals have colliding keymaps or are not able to send distinct keycodes
+vim.keymap.set('n', '<M-S-h>', '<C-w>H', { desc = 'Move window to the left' })
+vim.keymap.set('n', '<M-S-l>', '<C-w>L', { desc = 'Move window to the right' })
+vim.keymap.set('n', '<M-S-j>', '<C-w>J', { desc = 'Move window to the lower' })
+vim.keymap.set('n', '<M-S-k>', '<C-w>K', { desc = 'Move window to the upper' })
 
-  -- Resize window
-  vim.keymap.set('n', '<C-M-j>', ':resize -3<CR>', { silent = true, desc = 'Decrease height' })
-  vim.keymap.set('n', '<C-M-k>', ':resize +3<CR>', { silent = true, desc = 'Increase height' })
-  vim.keymap.set('n', '<C-M-h>', ':vertical resize -3<CR>', { silent = true, desc = 'Decrease width' })
-  vim.keymap.set('n', '<C-M-l>', ':vertical resize +3<CR>', { silent = true, desc = 'Increase width' })
+-- Resize window
+vim.keymap.set('n', '<C-M-j>', ':resize -3<CR>', { silent = true, desc = 'Decrease height' })
+vim.keymap.set('n', '<C-M-k>', ':resize +3<CR>', { silent = true, desc = 'Increase height' })
+vim.keymap.set('n', '<C-M-h>', ':vertical resize -3<CR>', { silent = true, desc = 'Decrease width' })
+vim.keymap.set('n', '<C-M-l>', ':vertical resize +3<CR>', { silent = true, desc = 'Increase width' })
 
 -- Lets see if we can disable these (inserted in custom + weird bind)
 
@@ -288,43 +288,43 @@ I hope you enjoy your Neovim journey,
 
 -- vim.keymap.set('n', 'S', '<Nop>')
 
-  -- Plugin/LSP keybinds
-  vim.keymap.set('n', '<leader>pl', ':Lazy<CR>', { desc = 'Open Lazy menu' })
-  vim.keymap.set('n', '<leader>pm', ':Mason<CR>', { desc = 'Open Mason menu' })
+-- Plugin/LSP keybinds
+vim.keymap.set('n', '<leader>pl', ':Lazy<CR>', { desc = 'Open Lazy menu' })
+vim.keymap.set('n', '<leader>pm', ':Mason<CR>', { desc = 'Open Mason menu' })
 
-  -- Show alpha.nvim greeter
-  vim.keymap.set('n', '<leader>g', ':Alpha<CR>', { desc = 'Show greeter' })
+-- Show alpha.nvim greeter
+vim.keymap.set('n', '<leader>g', ':Alpha<CR>', { desc = 'Show greeter' })
 
-  -- Obsidian.nvim actions
-  vim.keymap.set('n', '<leader>od', ':Obsidian today<CR>', { desc = 'Obsidian daily note' })
-  vim.keymap.set('n', '<leader>oy', ':Obsidian today -1<CR>', { desc = "Obsidian yesterday's daily note" })
-  vim.keymap.set('n', '<leader>ot', ':Obsidian template<CR>', { desc = 'Obsidian Change current file template' })
-  vim.keymap.set('n', '<leader>op', function()
-    local result = vim
-      .system({
-        'sh',
-        '-c',
-        'xclip -selection clipboard -t TARGETS -o 2>/dev/null | grep -q "^image/"',
-      })
-      :wait()
-    if result.code == 0 then
-      vim.cmd 'Obsidian paste_img'
-    else
-      require('obsidian.actions').add_attachment('.', { insert = true })
-    end
-  end, { desc = 'Obsidian paste image or select image' })
+-- Obsidian.nvim actions
+vim.keymap.set('n', '<leader>od', ':Obsidian today<CR>', { desc = 'Obsidian daily note' })
+vim.keymap.set('n', '<leader>oy', ':Obsidian today -1<CR>', { desc = "Obsidian yesterday's daily note" })
+vim.keymap.set('n', '<leader>ot', ':Obsidian template<CR>', { desc = 'Obsidian Change current file template' })
+vim.keymap.set('n', '<leader>op', function()
+  local result = vim
+    .system({
+      'sh',
+      '-c',
+      'xclip -selection clipboard -t TARGETS -o 2>/dev/null | grep -q "^image/"',
+    })
+    :wait()
+  if result.code == 0 then
+    vim.cmd 'Obsidian paste_img'
+  else
+    require('obsidian.actions').add_attachment('.', { insert = true })
+  end
+end, { desc = 'Obsidian paste image or select image' })
 
-  -- [[ Basic Autocommands ]]
-  --  See `:help lua-guide-autocommands`
+-- [[ Basic Autocommands ]]
+--  See `:help lua-guide-autocommands`
 
-  -- Highlight when yanking (copying) text
-  --  Try it with `yap` in normal mode
-  --  See `:help vim.hl.on_yank()`
-  vim.api.nvim_create_autocmd('TextYankPost', {
-    desc = 'Highlight when yanking (copying) text',
-    group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
-    callback = function() vim.hl.on_yank() end,
-  })
+-- Highlight when yanking (copying) text
+--  Try it with `yap` in normal mode
+--  See `:help vim.hl.on_yank()`
+vim.api.nvim_create_autocmd('TextYankPost', {
+  desc = 'Highlight when yanking (copying) text',
+  group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
+  callback = function() vim.hl.on_yank() end,
+})
 
 -- ============================================================
 -- SECTION 3: PLUGIN MANAGER

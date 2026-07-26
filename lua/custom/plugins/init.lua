@@ -2,6 +2,7 @@
 --  I promise not to create any merge conflicts in this directory :)
 
 -- See the kickstart.nvim README for more information
+
 return {
   {
     'MeanderingProgrammer/render-markdown.nvim',
@@ -42,7 +43,26 @@ return {
   },
   {
     'inkarkat/vim-SpellCheck',
-    dependencies = 'inkarkat/vim-ingo-library',
+    dependencies = {
+      'inkarkat/vim-ingo-library',
+    },
+
+    config = function()
+      vim.keymap.set('n', '<leader>ss', function()
+        vim.cmd('SpellCheck')
+        vim.cmd('copen')
+      end, { desc = 'Spell check' })
+
+      vim.keymap.set('n', '<leader>us', function()
+        if vim.opt.spell:get() then
+          vim.opt.spell = false
+          vim.notify('Spell checker disabled')
+        else
+          vim.opt.spell = true
+          vim.notify('Spell checker enabled')
+        end
+      end, { desc = 'Toggle spell checker' })
+    end,
   },
   {
     'obsidian-nvim/obsidian.nvim',

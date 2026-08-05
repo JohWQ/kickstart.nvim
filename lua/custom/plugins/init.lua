@@ -41,6 +41,12 @@ return {
       alpha.setup(dashboard.config)
     end,
   },
+  --  {
+  --    'catppuccin/nvim',
+  --    name = 'catppuccin',
+  --    priority = 1000,
+  --    vim.cmd.colorscheme 'catppuccin-macchiato',
+  --  },
   {
     'inkarkat/vim-SpellCheck',
     dependencies = {
@@ -49,17 +55,17 @@ return {
 
     config = function()
       vim.keymap.set('n', '<leader>ss', function()
-        vim.cmd('SpellCheck')
-        vim.cmd('copen')
+        vim.cmd 'SpellCheck'
+        vim.cmd 'copen'
       end, { desc = 'Spell check' })
 
       vim.keymap.set('n', '<leader>us', function()
         if vim.opt.spell:get() then
           vim.opt.spell = false
-          vim.notify('Spell checker disabled')
+          vim.notify 'Spell checker disabled'
         else
           vim.opt.spell = true
-          vim.notify('Spell checker enabled')
+          vim.notify 'Spell checker enabled'
         end
       end, { desc = 'Toggle spell checker' })
     end,
@@ -85,10 +91,9 @@ return {
         default_tags = { 'daily' },
         template = 'Daglig_notat.md',
       },
-      unique_note = {
+      note = {
         enabled = true,
-        format = function() return vim.fn.input 'Note name: ' end,
-        folder = nil,
+        -- template = vim.NIL, -- disables the default note template and just use a blank note
         template = 'Vanlig_notat.md',
       },
       templates = {
@@ -135,12 +140,17 @@ return {
         ignored = true,
         sources = {
           files = {
-            exclude = { '**/.git', '*.rpm', '*.exe' }, -- EDIT THIS BRUHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+            exclude = { '**/.git', '*.rpm', '*.exe' },
           },
         },
-        -- win = {
-        --   input = {
-        --     filetype =
+        win = {
+          input = {
+            keys = {
+              ['<c-v>'] = { 'edit_split', mode = { 'i', 'n' } },
+              ['<c-g>'] = { 'edit_vsplit', mode = { 'i', 'n' } },
+            },
+          },
+        },
       },
       image = {
         formats = { 'svg' },
@@ -351,6 +361,7 @@ return {
         open_file_in_vertical_split = '<c-g>',
         open_file_in_horizontal_split = '<c-v>',
         replace_in_directory = '<c-x>',
+        send_to_quickfix_list = '<c-l>',
       },
     },
     -- 👇 if you use `open_for_directories=true`, this is recommended

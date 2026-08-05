@@ -70,8 +70,8 @@ vim.o.spell = true
 vim.opt.spelllang = { 'en,nb' }
 
 -- Tab spacing
-vim.o.tabstop = 4
-vim.opt.shiftwidth = 4
+vim.o.tabstop = 2
+vim.opt.shiftwidth = 2
 
 -- True color support
 vim.opt.termguicolors = true
@@ -229,6 +229,8 @@ vim.keymap.set('n', '<leader>x', ':x<CR>', { desc = 'Save & quit' })
 
 -- Buffer controls
 vim.keymap.set('n', '<leader>bq', ':bd<CR>', { desc = 'Close buffer' })
+vim.keymap.set('n', '<leader>bN', ':enew<CR>', { desc = 'Create new buffer' })
+vim.keymap.set('n', '<leader>br', ':e<CR>', { desc = 'Reload buffer' })
 vim.keymap.set('n', '<leader>bp', ':bp<CR>', { desc = 'Previous buffer' })
 vim.keymap.set('n', '<leader>bn', ':bn<CR>', { desc = 'Next buffer' })
 
@@ -270,24 +272,6 @@ vim.keymap.set('n', '<C-M-k>', ':resize +3<CR>', { silent = true, desc = 'Increa
 vim.keymap.set('n', '<C-M-h>', ':vertical resize -3<CR>', { silent = true, desc = 'Decrease width' })
 vim.keymap.set('n', '<C-M-l>', ':vertical resize +3<CR>', { silent = true, desc = 'Increase width' })
 
--- Lets see if we can disable these (inserted in custom + weird bind)
-
--- vim.keymap.set('n', '<leader>ss', function()
---   vim.cmd 'SpellCheck'
---   vim.cmd 'copen'
--- end, { desc = 'Spell check' })
--- vim.keymap.set('n', '<leader>us', function()
---   if vim.opt.spell:get() then
---     vim.opt.spell = false
---     vim.notify 'Spell checker disabled'
---   else
---     vim.opt.spell = true
---     vim.notify 'Spell checker enabled'
---   end
--- end, { desc = 'Toggle spell checker' })
-
--- vim.keymap.set('n', 'S', '<Nop>')
-
 -- Plugin/LSP keybinds
 vim.keymap.set('n', '<leader>pl', ':Lazy<CR>', { desc = 'Open Lazy menu' })
 vim.keymap.set('n', '<leader>pm', ':Mason<CR>', { desc = 'Open Mason menu' })
@@ -298,6 +282,7 @@ vim.keymap.set('n', '<leader>g', ':Alpha<CR>', { desc = 'Show greeter' })
 -- Obsidian.nvim actions
 vim.keymap.set('n', '<leader>od', ':Obsidian today<CR>', { desc = 'Obsidian daily note' })
 vim.keymap.set('n', '<leader>oy', ':Obsidian today -1<CR>', { desc = "Obsidian yesterday's daily note" })
+vim.keymap.set('n', '<leader>on', ':Obsidian today +1<CR>', { desc = 'Obsidian New daily note for tomorrow' })
 vim.keymap.set('n', '<leader>ot', ':Obsidian template<CR>', { desc = 'Obsidian Change current file template' })
 vim.keymap.set('n', '<leader>op', function()
   local result = vim
@@ -324,6 +309,11 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
   group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
   callback = function() vim.hl.on_yank() end,
+})
+
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = { 'i3config', 'conf' },
+  callback = function() vim.opt_local.spell = false end,
 })
 
 -- ============================================================
@@ -791,20 +781,21 @@ require('lazy').setup({
     -- Change the name of the colorscheme plugin below, and then
     -- change the command in the config to whatever the name of that colorscheme is.
     --
-    'folke/tokyonight.nvim',
+    'catppuccin/nvim',
+    name = 'catppuccin',
     priority = 1000, -- Make sure to load this before all the other start plugins.
     config = function()
-      ---@diagnostic disable-next-line: missing-fields
-      require('tokyonight').setup {
+      opts = {
+        flavour = 'macchiato',
         styles = {
           comments = { italic = false }, -- Disable italics in comments
         },
       }
-
       -- Load the colorscheme here.
       -- Like many other themes, this one has different styles, and you could load
-      -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
-      vim.cmd.colorscheme 'tokyonight-night'
+      -- any other, such as 'catppuccin-latte', 'catppuccin-moccha', or 'catppuccin-frappe'.
+      -- vim.cmd.colorscheme 'catppuccin'
+      vim.cmd.colorscheme 'catppuccin-macchiato'
     end,
   },
 

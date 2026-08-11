@@ -62,9 +62,6 @@ vim.g.maplocalleader = ' '
 -- Set to true if you have a Nerd Font installed and selected in the terminal
 vim.g.have_nerd_font = true
 
--- Program language
-vim.cmd.language 'en_US'
-
 -- Enable spellcheck
 vim.o.spell = true
 vim.opt.spelllang = { 'en,nb' }
@@ -254,6 +251,7 @@ vim.keymap.set('v', '<C-k>', ":m '<-2<CR>gv=gv", { desc = 'Move selection up' })
 --  See `:help wincmd` for a list of all window commands
 vim.keymap.set('n', '<C-w>g', '<:vs<CR>', { desc = 'Split window vertically' })
 vim.keymap.set('n', '<C-w>v', '<:sp<CR>', { desc = 'Split window' })
+vim.keymap.set('n', '<C-W>D', ':windo diffthis<CR>', { desc = 'Diff splits' })
 
 vim.keymap.set('n', '<M-h>', '<C-w><M-h>', { desc = 'Move focus to the left window' })
 vim.keymap.set('n', '<M-l>', '<C-w><M-l>', { desc = 'Move focus to the right window' })
@@ -289,7 +287,7 @@ vim.keymap.set('n', '<leader>op', function()
     .system({
       'sh',
       '-c',
-      'xclip -selection clipboard -t TARGETS -o 2>/dev/null | grep -q "^image/"',
+      'wl-paste --list-types 2>/dev/null | grep -q "^image/"',
     })
     :wait()
   if result.code == 0 then
@@ -786,11 +784,33 @@ require('lazy').setup({
     name = 'catppuccin',
     priority = 1000, -- Make sure to load this before all the other start plugins.
     config = function()
-      opts = {
+      require('catppuccin').setup {
         flavour = 'macchiato',
-        styles = {
-          comments = { italic = false }, -- Disable italics in comments
+        --[[ Disable transparency by encapsulating down till end of custom_highlights ]]
+        --
+        transparent_background = true,
+        integrations = {
+          mini = {
+            enabled = true,
+          },
+          -- which_key = true,
         },
+        custom_highlights = function(colors)
+          return {
+            -- CursorLine = { bg = colors.none, underline = true },
+            LineNr = { fg = colors.overlay1 },
+            CursorLineNr = { fg = colors.yellow, bold = true },
+            MiniStatuslineModeNormal = { fg = colors.blue, bg = colors.none },
+            MiniStatuslineModeInsert = { fg = colors.green, bg = colors.none },
+            MiniStatuslineModeVisual = { fg = colors.mauve, bg = colors.none },
+            MiniStatuslineModeReplace = { fg = colors.red, bg = colors.none },
+            MiniStatuslineModeCommand = { fg = colors.peach, bg = colors.none },
+            MiniStatuslineModeOther = { fg = colors.teal, bg = colors.none },
+            MiniStatuslineInactive = { fg = colors.overlay1, bg = colors.none },
+            MiniStatuslineFilename = { fg = colors.text, bg = colors.none },
+            MiniStatuslineFileinfo = { fg = colors.subtext1, bg = colors.none },
+          }
+        end,
       }
       -- Load the colorscheme here.
       -- Like many other themes, this one has different styles, and you could load

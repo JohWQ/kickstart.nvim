@@ -26,11 +26,12 @@ return {
 
       dashboard.section.buttons.val = {
         dashboard.button('n', '󰈔  New file', ':enew<CR>'),
-        dashboard.button('f', '󰱼  Find file (~)', ':lua Snacks.picker.files()<CR>'),
+        dashboard.button('f', '󰱼  Find file cwd', ':lua Snacks.picker.files()<CR>'),
+        dashboard.button('g', '󰱼  Search file contents cwd', ':lua Snacks.picker.grep()<CR>'),
         dashboard.button('d', '  Daily Note', ':Obsidian today<CR>'),
         dashboard.button('t', '  Notes', function() require('yazi').yazi({}, vim.fn.expand '~/ServerSync/Documents/notes') end),
         dashboard.button('r', '󱑂  Recent', ':lua Snacks.picker.recent()<CR>'),
-        dashboard.button('-', '  Open Yazi', ':Yazi<CR>'),
+        dashboard.button('-', '  Open Yazi at current file', ':Yazi<CR>'),
         dashboard.button('q', '󰗼  Quit', ':qa<CR>'),
       }
 
@@ -186,6 +187,7 @@ return {
       { '<leader>sr', function() Snacks.picker.recent() end, desc = 'Recent files' },
       { '<leader>s:', function() Snacks.picker.command_history() end, desc = 'Command History' },
       { '<leader>s/', function() Snacks.picker.search_history() end, desc = 'Search History' },
+      { '<leader>sg', function() Snacks.picker.grep() end, desc = 'Grep' },
       { '<leader>sn', function() Snacks.picker.notifications() end, desc = 'Notification History' },
       { '<leader>su', function() Snacks.picker.undo() end, desc = 'Undo History' },
       { '<leader>sl', function() Snacks.picker.lines() end, desc = 'Lines' },
@@ -193,6 +195,7 @@ return {
       { '<leader>.', function() Snacks.scratch() end, desc = 'Toggle Scratch Buffer' },
       { '<leader>s?', function() Snacks.picker.help() end, desc = 'Help Pages' },
       { '<leader>si', function() Snacks.picker.icons() end, desc = 'Emoticons' },
+      { '<leader>sB', function() Snacks.picker.grep_buffers() end, desc = 'Grep Open Buffers' },
       { '<leader>uc', function() Snacks.picker.colorschemes() end, desc = 'Colorschemes' },
     },
     config = function(_, opts)
@@ -216,13 +219,7 @@ return {
   {
     'akinsho/bufferline.nvim',
     dependencies = 'nvim-tree/nvim-web-devicons',
-    opts = {
-      highlights = {
-        fill = {
-          bg = '#242533',
-        },
-      },
-    },
+    opts = {},
   },
   {
     'brenoprata10/nvim-highlight-colors',
@@ -356,6 +353,7 @@ return {
       -- if you want to open yazi instead of netrw, see below for more info
       open_for_directories = true,
       open_for_multiple_tabs = true,
+      change_neovim_cwd_on_close = true,
       keymaps = {
         show_help = '<f1>',
         open_file_in_vertical_split = '<c-g>',
